@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package user_crud;
+
+service UserService{
+    rpc CreateUser (CreateRequest) returns (CreateReply) {}
+} 
+
+message CreateRequest {
+    string name = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message User {
+    int32 id = 1;
+    string name = 2;
+    string email = 3;
+    string created_at = 4;
+}
+
+message CreateReply {
+    bool success = 1;
+    User user = 2;
+    string message = 3;
+}
